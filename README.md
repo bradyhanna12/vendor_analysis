@@ -1,87 +1,85 @@
-Vendor Scoring Analysis Pipeline
-A Python-based data analysis tool designed to ingest raw vendor RFP (Request for Proposal) responses, clean and normalize the data, and generate actionable visualizations for stakeholder decision-making.
+# Vendor RFP Analysis & Visualization Pipeline
 
-This project automates the scoring process, transforming messy spreadsheet data into clear rankings, heatmaps, and distribution metrics.
+A Python-based ETL (Extract, Transform, Load) tool designed to analyze Request for Proposal (RFP) responses. This script ingests raw vendor scoring data, cleans proprietary metadata, and generates actionable visualizations to aid in stakeholder decision-making.
 
-Confidentiality Notice
-The raw data (cleaned_vendor_data.csv) used in this analysis contains proprietary vendor information and internal scoring metrics.
+---
 
-To protect commercial confidentiality and adhere to non-disclosure agreements:
+## 🔒 Confidentiality Notice
 
-The dataset is NOT included in this repository.
+**IMPORTANT:** The raw dataset used in this analysis (`cleaned_vendor_data.csv`) contains **proprietary vendor information and internal scoring metrics**.
 
-The code is provided for demonstration purposes of the ETL and visualization logic.
+To protect commercial confidentiality:
+1.  **The dataset is NOT included in this repository.** It is listed in `.gitignore` to prevent accidental upload.
+2.  The code is provided for demonstration purposes of the data cleaning and visualization logic.
+3.  To run this locally, you must provide your own dataset following the schema outlined in "Data Structure" below.
 
-To run this script, you must provide your own CSV file following the structure outlined in the "Data Structure" section below.
+---
 
-Features
-This script performs a full ETL (Extract, Transform, Load) process:
+## 📊 Key Features
 
-Data Cleaning:
+* **Automated Data Cleaning:**
+    * Removes administrative rows, `#REF!` errors, and summary lines.
+    * Standardizes column names (maps long survey questions to `Q1`, `Q2`, etc.).
+    * Converts mixed data types to numeric scores.
+* **Visualizations:**
+    * **Leaderboard:** Ranked bar chart of the top 15 vendors.
+    * **Heatmap:** Detailed breakdown of scores per question for the top 10 vendors.
+    * **Fairness Analysis:** Boxplot showing the distribution of scores for each question (identifying "easy" vs. "hard" criteria).
+    * **Distribution:** Histogram of total scores to identify vendor tiers.
 
-Removes metadata rows, #REF! errors, and summary lines.
+---
 
-Renames long, complex survey questions into standardized IDs (Q1, Q2, etc.).
+## 🛠️ Tech Stack
 
-Converts mixed data types into numeric scores for analysis.
+* **Python 3.8+**
+* **Pandas:** Data manipulation and cleaning.
+* **Seaborn & Matplotlib:** Statistical data visualization.
 
-Visualization:
+---
 
-Leaderboard: A ranked bar chart of the top 15 vendors.
+## 🚀 Setup & Usage
 
-Strengths & Weaknesses: A heatmap showing score breakdowns per question for the top 10 vendors.
+### 1. Clone the Repository
+    git clone https://github.com/YOUR_USERNAME/vendor-analysis.git
+    cd vendor-analysis
 
-Fairness Check: A boxplot analyzing the score distribution for each question to identify "too easy" or "too hard" criteria.
+### 2. Install Dependencies
+    pip install -r requirements.txt
 
-Distribution: A histogram of total scores to identify vendor tiers.
+### 3. Add Data
+Place your raw CSV file in the `data/` directory.
+*Note: The script expects a file named `cleaned_vendor_data.csv` by default.*
 
-Prerequisites
-This project requires Python 3.8+ and the following libraries:
+### 4. Run the Analysis
+    python visualizations.py
 
-pandas (Data manipulation)
+### 5. View Results
+All generated charts are saved automatically to the `figures/` directory.
 
-matplotlib (Plotting engine)
+---
 
-seaborn (Statistical data visualization)
+## 📂 Project Structure
 
-Installation & Usage
-Clone the repository:
+    vendor-analysis/
+    ├── visualizations.py    # Main script (ETL & Visualization logic)
+    ├── requirements.txt      # Project dependencies
+    ├── .gitignore            # Security rules (hides data & figures)
+    ├── README.md             # Project documentation
+    ├── data/                 # [Local Only] Stores confidential CSV input
+    └── figures/              # [Local Only] Stores generated PNG reports
 
-Bash
-git clone https://github.com/yourusername/vendor-analysis.git
-cd vendor-analysis
-Install dependencies:
+## 📝 Input Data Schema
 
-Bash
-pip install -r requirements.txt
-Add your Data:
-Place your raw CSV file in the data/ directory.
+The script expects a CSV file with the following structure:
 
-Note: Ensure the file path in main.py matches your file name.
+| Column | Description |
+| :--- | :--- |
+| **VENDOR** | Name of the company |
+| **GENERAL QUESTIONS TOTAL SCORE** | Numeric total score |
+| **Column 5 - 33** | Individual Question Scores (Q1 - Q29) |
 
-Run the analysis:
+---
 
-Bash
-python visualizations.py
-View Results:
-Check the figures/ directory for the generated PNG reports.
+## 📜 License
 
-Project Structure
-.
-├── visualizations.py     # Main script (ETL & Visualization logic)
-├── .gitignore            # Ensures data/ and figures/ are not uploaded
-├── README.md             # Project documentation
-├── requirements.txt      # Library dependencies
-├── data/                 # [IGNORED] Stores confidential CSV input
-└── figures/              # [IGNORED] Stores generated visualization images
-📝 Data Structure
-The script expects a CSV input with the following general layout:
-
-Header Row: Located after initial instruction rows (script skips first 10 rows by default).
-
-Data Structure
-The script expects a CSV input with the following general layout:
-Header Row: Located after initial instruction rows (script skips first 10 rows by default).
-Column 1: VENDOR (Name of the company).
-Column 2: GENERAL QUESTIONS TOTAL SCORE (Numeric).
-Columns 5-33: Survey Questions (Strings or Integers).
+This project is for portfolio demonstration purposes. All rights to the underlying data methodology belong to the original organization.
